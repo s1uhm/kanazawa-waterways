@@ -1,137 +1,50 @@
-
-.stamp-main {
-    padding: 30px 22px 50px;
-}
-
-.stamp-progress {
-    text-align: center;
-    padding: 25px 15px;
-    background: #f6f2e9;
-    border-radius: 15px;
-}
-
-.stamp-progress h2 {
-    font-size: 20px;
-}
-
-.stamp-count {
-    font-size: 38px;
-    font-weight: bold;
-    color: #183b43;
-    margin: 12px 0;
-}
-
-.progress-track {
-    height: 12px;
-    background: #ddd;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    width: 0%;
-    height: 100%;
-    background: #b69b64;
-    transition: width 0.3s;
-}
-
-.demo-note {
-    font-size: 12px;
-    line-height: 1.8;
-    margin: 25px 0;
-    color: #666;
-}
-
-.stamp-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.stamp-card {
-    display: grid;
-    grid-template-columns: 75px 1fr;
-    gap: 12px;
-    align-items: center;
-    padding: 20px;
-    border: 1px solid #b69b64;
-    border-radius: 15px;
-    background: white;
-}
-
-.stamp-symbol {
-    width: 70px;
-    height: 70px;
-    border: 2px dashed #b69b64;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    color: #b69b64;
-    opacity: 0.35;
-}
-
-.stamp-card.acquired .stamp-symbol {
-    opacity: 1;
-    background: #183b43;
-    color: white;
-    border: 3px solid #b69b64;
-}
-
-.stamp-info {
-    text-align: left;
-}
-
-.stamp-info small {
-    color: #b69b64;
-}
-
-.stamp-info h2 {
-    margin: 5px 0;
-    font-size: 20px;
-}
-
-.stamp-status {
-    margin: 0;
-    font-size: 13px;
-}
-
-.get-stamp {
-    grid-column: 1 / -1;
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 9px;
-    background: #183b43;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.get-stamp:disabled {
-    background: #78958c;
-    cursor: default;
-}
-
-.complete-message {
-    margin: 30px 0;
-    padding: 20px;
-    border: 2px solid #b69b64;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.complete-message[hidden] {
-    display: none;
-}
-
-.reset-button {
-    margin: 30px 0;
-    padding: 12px;
-    border: 1px solid #999;
-    border-radius: 8px;
-    background: transparent;
-    color: #555;
-    cursor: pointer;
-}
+/* スタンプラリー：歴史ページと同じ紺・金・クリームを使用 */
+.stamp-hero { padding: 42px 18px; }
+.stamp-hero h1 { font-size: clamp(23px,6vw,30px); letter-spacing: 1px; }
+.stamp-main { padding: 28px 22px 52px; text-align: left; }
+.stamp-progress { background: var(--cream,#f6f2e9); border: 1px solid #e4d9c3; border-radius: 16px; padding: 24px 20px; text-align: center; }
+.stamp-progress h2 { font-size: 18px; margin: 0; }
+.stamp-count { display:flex; align-items:baseline; justify-content:center; gap:5px; margin: 8px 0 12px; font: 700 40px/1.3 system-ui,sans-serif; font-variant-numeric: tabular-nums; }
+.stamp-count-divider { font-size: 24px; color: #687a7b; }
+.progress-track { height: 12px; background: #e0ded8; overflow:hidden; border-radius: 99px; }
+.progress-fill { background: linear-gradient(90deg,#b69b64,#d7ba77); height:100%; width:0; transition:width .3s ease; }
+#progressMessage { font-size:14px; margin-bottom:0; }
+.scan-notice { margin:16px 0 20px; padding:16px; border-radius:12px; border:1px solid #b69b64; background:#fff9e9; font-weight:700; line-height:1.75; text-align:center; }
+.scan-notice[hidden] { display:none; }
+.scan-notice.is-error { background:#fff0ed; border-color:#cf8f80; color:#8b4239; }
+.stamp-howto { padding: 18px 18px 12px; border-bottom:1px solid #e4e0d7; }
+.stamp-howto h2 { font-size:19px; margin:0 0 10px; }
+.stamp-howto ol { padding-left: 22px; margin:8px 0 12px; font-size:14px; line-height:2; }
+.stamp-howto p { font-size:12px; color:#69777a; line-height:1.8; margin-top:8px; }
+.stamp-collection { padding-top:26px; }
+.stamp-list-heading .section-label { margin:0; }
+.stamp-list-heading h2 { margin:5px 0 18px; font-size:21px; }
+.stamp-filters { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+.stamp-filter { border:1px solid #a5b1ad; background:#fff; color:#183b43; padding:9px 15px; border-radius:20px; font-size:13px; cursor:pointer; }
+.stamp-filter.is-active { background:#183b43; color:#fff; border-color:#183b43; }
+.stamp-filter:focus-visible,.stamp-history-link:focus-visible,.reset-button:focus-visible { outline:3px solid #c6a664; outline-offset:2px; }
+.stamp-list { display:grid; grid-template-columns:1fr; gap:12px; }
+.stamp-card { display:flex; align-items:center; gap:14px; padding:17px 15px; border:1px solid #d8c8a7; border-radius:14px; background:#fffdf9; }
+.stamp-card[hidden] { display:none; }
+.stamp-symbol { flex:0 0 66px; height:66px; border:2px dashed #b69b64; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#f7f1e6; color:#a78d60; font-size:27px; font-weight:700; opacity:.55; transform:rotate(-7deg); }
+.stamp-card.acquired .stamp-symbol { opacity:1; border:3px double #c5aa72; background:#183b43; color:#fff; box-shadow:0 0 0 3px #f6f2e9 inset; }
+.stamp-info { flex:1; min-width:0; }
+.stamp-info small { display:block; font:600 11px/1.4 system-ui,sans-serif; letter-spacing:1px; color:#a68a55; }
+.stamp-info h3 { font-size:19px; font-weight:700; margin:3px 0; overflow-wrap:anywhere; }
+.stamp-status { font-size:12px; color:#687a7b; margin:2px 0 7px; }
+.stamp-card.acquired .stamp-status { color:#24695e; font-weight:700; }
+.stamp-history-link { color:#183b43; font-size:13px; text-underline-offset:3px; }
+.stamp-empty { font-size:14px; background:#f6f2e9; padding:16px; text-align:center; border-radius:12px; }
+.stamp-empty[hidden] { display:none; }
+.stamp-complete { margin-top:26px; border:2px solid #b69b64; padding:26px 16px; text-align:center; border-radius:18px; background:linear-gradient(135deg,#fffdf9,#faf2df); }
+.stamp-complete[hidden] { display:none; }
+.stamp-complete-symbol { font-size:32px; color:#b69b64; }
+.stamp-complete h2 { font-size:23px; margin:7px 0; }
+.stamp-complete p { margin:0; font-size:14px; }
+.stamp-test-tools { margin:30px 0 22px; border-top:1px solid #e4e0d7; padding:18px 0; color:#677174; font-size:12px; }
+.stamp-test-tools summary { cursor:pointer; }
+.stamp-test-tools p { line-height:1.8; }
+.reset-button { background:transparent; border:1px solid #a5b1ad; color:#44595c; border-radius:8px; cursor:pointer; padding:10px 15px; }
+.stamp-main .return-button { margin-top:10px; }
+@media (max-width:365px) { .stamp-main { padding:24px 14px 40px; } .stamp-card{padding:14px 10px;gap:10px;} .stamp-symbol{flex-basis:55px;height:55px;font-size:23px;} .stamp-info h3{font-size:17px;} }
+@media (prefers-reduced-motion: reduce) { .progress-fill{transition:none;} }

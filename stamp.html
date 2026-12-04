@@ -1,100 +1,91 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>スタンプラリー | 金沢水めぐり</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="stamp.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183b43">
+  <title>スタンプラリー | 金沢水めぐり</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="language.css">
+  <link rel="stylesheet" href="stamp.css">
 </head>
 <body>
 <div class="site">
+  <header class="header">
+    <a href="index.html" class="brand" id="stampBrand">金沢用水めぐり</a>
+    <div class="header-actions">
+      <div class="language-picker" id="languagePicker">
+        <button class="language-toggle" id="languageToggle" type="button"
+          aria-haspopup="true" aria-expanded="false" aria-controls="languageOptions">
+          <span aria-hidden="true">🌐</span>
+          <span id="currentLanguage">日本語</span>
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div class="language-options" id="languageOptions" role="menu" hidden></div>
+      </div>
+      <a href="index.html" class="back-link" id="stampHome">← ホーム</a>
+    </div>
+  </header>
 
-    <header class="header">
-        <a href="index.html" class="brand">金沢用水めぐり</a>
-        <a href="index.html" class="back-link">← ホーム</a>
-    </header>
+  <section class="history-hero stamp-hero">
+    <p class="section-label">KANAZAWA STAMP RALLY</p>
+    <h1 id="stampPageTitle">用水めぐりスタンプラリー</h1>
+    <p id="stampPageSubtitle">金沢の12か所の用水を巡ろう</p>
+  </section>
 
-    <section class="history-hero">
-        <p class="section-label">STAMP RALLY</p>
-        <h1>スタンプラリー</h1>
-        <p>水の流れをたどって金沢を巡ろう</p>
+  <main class="stamp-main">
+    <section class="stamp-progress" aria-labelledby="stampProgressTitle">
+      <h2 id="stampProgressTitle">スタンプ獲得状況</h2>
+      <p class="stamp-count"><span id="count">0</span><span class="stamp-count-divider"> / </span><span id="totalCount">12</span></p>
+      <div class="progress-track" role="progressbar" id="progressTrack" aria-valuenow="0" aria-valuemin="0" aria-valuemax="12" aria-label="スタンプ獲得数">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <p id="progressMessage" aria-live="polite">あと12か所でコンプリート！</p>
     </section>
 
-    <main class="stamp-main">
-        <section class="stamp-progress">
-            <h2>スタンプ獲得状況</h2>
-            <p class="stamp-count">
-                <span id="count">0</span> / 3
-            </p>
-            <div class="progress-track">
-                <div id="progressBar" class="progress-fill"></div>
-            </div>
-            <p id="progressMessage">3か所を巡ってみよう！</p>
-        </section>
+    <div class="scan-notice" id="scanNotice" role="status" aria-live="polite" hidden></div>
 
-        <p class="demo-note">
-            ※ 現在は体験版です。ボタンでスタンプを記録できます。
-            現地訪問の確認は行っていません。
-        </p>
+    <section class="stamp-howto" aria-labelledby="stampHowtoTitle">
+      <h2 id="stampHowtoTitle">スタンプの集め方</h2>
+      <ol>
+        <li id="stampStep1">歴史ページで気になる用水を調べる</li>
+        <li id="stampStep2">現地に設置されたQRコードをスマホで読み取る</li>
+        <li id="stampStep3">対応するスタンプが自動で記録される</li>
+      </ol>
+      <p id="stampCaution">※ 現在は試作版です。GPSは使用しません。QRコードのURLを共有すると現地以外でも獲得できます。</p>
+    </section>
 
-        <section class="stamp-list">
-            <article class="stamp-card" data-spot="tatsumi">
-                <div class="stamp-symbol">水</div>
-                <div class="stamp-info">
-                    <small>SPOT 01</small>
-                    <h2>辰巳用水</h2>
-                    <p class="stamp-status">未獲得</p>
-                </div>
-                <button class="get-stamp" type="button">
-                    スタンプを獲得
-                </button>
-            </article>
-
-            <article class="stamp-card" data-spot="kuratsuki">
-                <div class="stamp-symbol">流</div>
-                <div class="stamp-info">
-                    <small>SPOT 02</small>
-                    <h2>鞍月用水</h2>
-                    <p class="stamp-status">未獲得</p>
-                </div>
-                <button class="get-stamp" type="button">
-                    スタンプを獲得
-                </button>
-            </article>
-
-            <article class="stamp-card" data-spot="onosho">
-                <div class="stamp-symbol">巡</div>
-                <div class="stamp-info">
-                    <small>SPOT 03</small>
-                    <h2>大野庄用水</h2>
-                    <p class="stamp-status">未獲得</p>
-                </div>
-                <button class="get-stamp" type="button">
-                    スタンプを獲得
-                </button>
-            </article>
-        </section>
-
-        <div id="completeMessage" class="complete-message" hidden>
-            <h2>全スタンプ獲得！</h2>
-            <p>金沢の用水路めぐり達成！</p>
+    <section aria-labelledby="stampListTitle" class="stamp-collection">
+      <div class="stamp-list-heading">
+        <div>
+          <p class="section-label">12 WATERWAYS</p>
+          <h2 id="stampListTitle">用水スタンプ一覧</h2>
         </div>
+      </div>
+      <div class="stamp-filters" role="group" id="stampFilters" aria-label="スタンプの表示切替">
+        <button type="button" class="stamp-filter is-active" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" class="stamp-filter" data-filter="missing" aria-pressed="false">未獲得</button>
+        <button type="button" class="stamp-filter" data-filter="acquired" aria-pressed="false">獲得済み</button>
+      </div>
+      <div class="stamp-list" id="stampList"></div>
+      <p class="stamp-empty" id="stampEmpty" hidden></p>
+    </section>
 
-        <button id="resetButton" class="reset-button" type="button">
-            スタンプをリセット
-        </button>
+    <section class="stamp-complete" id="completeMessage" hidden>
+      <div class="stamp-complete-symbol" aria-hidden="true">✦</div>
+      <h2 id="completeTitle">全12か所コンプリート！</h2>
+      <p id="completeBody">金沢の用水めぐり達成！</p>
+    </section>
 
-        <a href="index.html" class="return-button">
-            トップページへ戻る
-        </a>
-    </main>
-
-    <footer>
-        <p>© 2026 金沢水めぐり</p>
-    </footer>
+    <details class="stamp-test-tools">
+      <summary id="stampTestLabel">テスト用：記録を消去</summary>
+      <p id="stampResetWarning">このブラウザに保存されたスタンプをすべて削除します。</p>
+      <button id="resetButton" class="reset-button" type="button">スタンプをリセット</button>
+    </details>
+    <a class="return-button" id="stampReturn" href="index.html">トップページへ戻る</a>
+  </main>
+  <footer><p>© 2026 金沢水めぐり</p></footer>
 </div>
-<script src="stamp.js"></script>
+<script src="stamp.js" defer></script>
 </body>
 </html>
